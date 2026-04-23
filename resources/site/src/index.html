@@ -27,16 +27,17 @@
     <script src="js/zotero.js"></script>
 
     <script>
-window.onload = function() {
-    var url = new URL(window.location.href);
-    var treeLevels = url.searchParams.get('levels') || 1;
-    var nodeId = url.searchParams.get('id');
-    var isView = (url.searchParams.get('isView') != null);
-    var zot = new ZoteroManager(treeLevels, zoteroMeta, isView);
-    zot.init(nodeId);
+		var zot;
+		window.onload = function() {
+			var url = new URL(window.location.href);
+			var treeLevels = url.searchParams.get('levels') || 1;
+			var nodeId = url.searchParams.get('id');
+			var isView = (url.searchParams.get('isView') != null);
+			zot = new ZoteroManager(treeLevels, zoteroMeta, isView);
+			zot.init(nodeId);
 
-    $('#init-button').click(function() { zot.reset(); })
-}
+			$('#init-button').click(function() { zot.reset(); })
+		}
     </script>
 
   </head>
@@ -96,7 +97,7 @@ window.onload = function() {
 	      <input type="text" class="form-control" id="termSearch" autofocus
 		     placeholder="Search term...">
 	      <span class="input-group-btn">
-		<button class="btn btn-default" type="button" onClick="zoteroSearchMin();">
+		<button class="btn btn-default" type="button" onClick="zot.search();">
 		  <span class="glyphicon glyphicon-search"></span>
 		</button>
 	      </span>
